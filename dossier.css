@@ -1,0 +1,347 @@
+/* Image de fond floue */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://www.pagesjaunes.fr/media/agc/cd/bf/80/00/00/d8/8f/cc/b8/74/61e6cdbf800000d88fccb874/61e6cdbf800000d88fccb875.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+
+input, select, textarea {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  background-color: #d5d6d7;
+  color: #1f1e1e;
+}
+
+
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+
+button:focus {
+  text-align: center;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+
+table {
+  width: 100%;
+  overflow-x: auto;
+  display: block;
+}
+
+
+button {
+  display: block;
+  margin: 10px auto;
+}
+
+
+#btnAcces:hover,
+button:hover {
+  background-color: #2a5f71;
+}
+
+
+/* Contenu par-dessus l'image */
+#app {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  color: white;
+  background-color: rgba(36, 40, 43, 0.4); /* assombrit légèrement pour lisibilité */
+  backdrop-filter: blur(2px); /* renforce l'effet de flou */
+  min-height: 100vh;
+}
+
+
+/* Si certaines colonnes doivent avoir plus d’espace */
+td:nth-child(8), td:nth-child(13) {
+  max-width: 300px;
+  white-space: normal; /* autorise le retour à la ligne */
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+
+#btnAcces {
+  position: relative;
+  text-align: center;
+  padding: 10px 14px;
+  background-color: #3c8dbc;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+#btnAcces:hover {
+  background-color: #6a866b;
+}
+
+
+/* Style général */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+
+h1 {
+  text-align: center;
+   font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  color: #000000;
+}
+
+
+h2 {
+  text-align: left;
+   color: #323131;
+     font-family:Verdana, Geneva, Tahoma, sans-serif;
+
+}
+
+
+form {
+  margin: 20px auto;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+input, select, textarea {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+
+button {
+  padding: 10px;
+  background-color: #3c8dbc;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+button:hover {
+  background-color: #6a866b;
+}
+
+
+table {
+  width: 100%;
+  margin-top: 30px;
+  border-collapse: collapse;
+  background-color: white;
+  color: rgb(255, 251, 251);
+}
+
+
+th, td {
+
+  padding: 8px;
+  border: 1px solid #e1e1e1;
+  text-align: center;
+}
+
+
+/* Tableau moderne structuré */
+table {
+  width: 100%;
+  margin-top: 30px;
+  border-collapse: collapse;
+  background-color: rgb(255, 255, 255);
+  color: #1a1818;
+  font-size: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(21, 20, 20, 0.1);
+}
+
+/* En-tête du tableau - texte inside the table*/
+table thead {
+  text-align: center;
+  background-color: #3c8dbc;
+  color: rgb(0, 0, 0);
+  text-transform: uppercase;
+}
+
+table th, table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #ffffff;
+}
+
+/* Zébrage */
+table tbody tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+/* Hover row (this one )*/
+table tbody tr:hover {
+  background-color: #cfcfcf;
+  cursor: default;
+}
+
+/* Texte long dans les cellules */
+table td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+
+
+
+.buttons-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px; /* espace réduit entre les boutons */
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.buttons-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px; /* réduit l’espace */
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.buttons-group button {
+  padding: 10px 18px;
+  background-color: #3c8dbc;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.buttons-group button:hover {
+  background-color: #6a866b;
+  transform: scale(1.05);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.buttons-group {
+  display: flex;
+  justify-content: center; /* centre horizontalement */
+  align-items: center;
+  gap: 20px; /* espace entre les boutons */
+  flex-wrap: wrap; /* si petit écran, ils passent à la ligne */
+  margin: 30px 0; /* espace au-dessus et en dessous */
+}
+
+.buttons-group button {
+  padding: 10px 20px;
+  background-color: #3c8dbc;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.buttons-group button:hover {
+  background-color: #6a866b;
+  transform: scale(1.05);
+}
+.commentaire-ajouter {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* espace entre le textarea et le bouton */
+}
+
+.commentaire-ajouter textarea {
+  flex: 1; /* pour que le textarea prenne tout l'espace possible */
+}
+
+.commentaire-ajouter button {
+  flex-shrink: 0; /* le bouton garde sa taille */
+  padding: 10px 15px;
+}
+
+
+
+
+/* Styles par statut */
+.statut-cloturee {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.statut-annulee {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.statut-en-attente {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Gestion des demandes</title>
+  <link rel="stylesheet" href="dossier.css" />
+  <style>
+    .hidden { display: none; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background-color: #f4f4f4; }
+  </style>
+</head>
+<body>
+
+
+
+
+  <!-- Image de fond floue -->
+  <div class="background"></div>
+
+  <!-- Contenu principal -->
+  <div id="app">
+    <h1>Gestion des demandes</h1>
+
+    <!-- Notification -->
+    <div id="notification" class="notification hidden"></div>
+
+    <!-- Formulaire d'ajout -->
+    <form id="formAjout" onsubmit="addDemande(event)">
+      <h2>Ajouter une demande</h2>
+      <input id="newDO" placeholder="DO" required />
+
+PO
+  <label for="newStatut">Statut</label>
+      <select id="newStatut" required>
+        <option value=""> -- Sélectionner le statut --</option>
+        <option value="En attente">Attente des offres</option>
+        <option value="En attente">Attente validation DA</option>
+        <option value="En attente">En attente de la validation du directeur de maintenance.</option>
+        <option value="En attente">Attente création Purchase Order</option>
+        <option value="En attente">Attente livraison</option>
+        <option value="En attente">Attente réception SAP</option>
+        <option value="Cloturée">Clôturée</option>
+        <option value="Annulée">Annulée</option>
+      </select>
+
+      <label for="newDateEmailDO">Date Email DO</label>
+      <input id="newDateEmailDO" type="date" required />
+
+      <label for="newDateDéfBesoin">Date Déf Besoin</label>
+      <input id="newDateDéfBesoin" type="date" required />
+
+      <input type="text" id="newDemandeur" placeholder="Demandeur" required />
+      <input type="text" id="newLigne" placeholder="Ligne" required />
+      <input type="text" id="newMachine" placeholder="Machine" required />
+      <input type="text" id="newDescription" placeholder="Description" required />
+      <input type="text" id="newDesignationTechnique" placeholder="Désignation technique" required />
+      <input id="newQTE" placeholder="QTE" required />
+      <input id="newSAPCode" placeholder="SAP Code" required />
+      <input id="newCRITICITE" placeholder="Criticité" required />
+
+      
+
+<div class="commentaire-ajouter">
+  <textarea id="newCommentaire" placeholder="Commentaire"></textarea>
+  <button type="submit">Ajouter</button>
+</div>
+
+
+    </form>
+<div >
+
+
+<div class="buttons-group">
+
+ 
+  <button onclick="exporterExcel()">📥 </button>
+</div>
+
+
+
+</div>
+
+    <!-- Tableau des données -->
+    <table id="excelTable">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test Buttons</title>
+  <style>
+    .buttons-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px; /* espace minuscule */
+      margin: 10px 0;
+    }
+
+    .buttons-group button {
+      padding: 8px 14px;
+      background-color: #3c8dbc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons-group button:hover {
+      background-color: #6a866b;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="buttons-group">
+   <button onclick="envoyerEmailDA()">📧 Envoyer email Outlook</button>
+
+    <button id="btnAcces">Accéder à Outlook</button>
+  </div>
+</body>
+</html>
+
+
+  <script>
+    const data = [
+      {
+        "DO": "DO6452", 
+        "STATUT": "ATT.OFFRES",
+         "Date email DO": "", 
+         "Date rép 2éme offre": "",
+        "Date déf. Besoin": "",
+         "Demandeur": "A.ELHANNOUNI",
+          "Ligne": "KEL1",
+           "Machine": "FOUR ALS",
+        "Déscription": "Grease Nipple A-RC1/8 A-MT6x1 1/4 JISA",
+         "Désignation technique": "",
+        "QTE": 30, "PO": "",
+      },
+
+
+
+
+      {
+         "DO": "DO6456", 
+         "STATUT": "ATT.OFFRES",
+         "Date email DO": "",
+          "Date rép 2éme offre": "",
+         "Date déf. Besoin": "",
+         "Demandeur": "A.ELHANNOUNI",
+         "Ligne": "ALL",
+          "Machine": "ALL",
+         "Déscription": "POSTE SOUDURE PORTITIFE 220V",
+         "Désignation technique": "POSTE SOUDURE PORTITIFE 220V",
+        "QTE": 1,  "PO": "", 
+       
+      },
+
+
+      
+      {
+        "DO": "DO6457", 
+          "STATUT": "CLOTUREE",
+          "Date email DO": "",
+           "Date rép 2éme offre": "",
+         "Date déf. Besoin": "",
+         "Demandeur": "A.ELHANNOUNI",
+          "Ligne": "ALL",
+         "Machine": "ALL",
+         "Déscription": "Masque à souder électronique Eclipse",
+         "Désignation technique": "Masque à souder électronique Eclipse",
+         "QTE": 1 ,
+         "SAP Code": "",
+         "CRITICITE": 4,
+         "DA #": "", 
+         "PO": 71042191, 
+         "liv Prévue": ""
+        ,   "Commentaire": ""
+      },
+
+
+  {
+   "DO": "DO6452",
+   "STATUT": "ATT.OFFRES",
+    "Date email DO": "",
+    "Date déf. Besoin": "",
+   "Demandeur": "A.ELHANNOUNI",
+   "Ligne": "KEL1",
+     "Machine": "FOUR ALS",
+   "Déscription": "Grease Nipple  A-RC1/8     A-MT6x1     1/4 JISA",
+    "Désignation technique": "Grease Nipple  A-RC1/8     A-MT6x1     1/4 JISA",
+     "QTE": 30,
+    "SAP Code": "",
+    "CRITICITE": 4,
+    "DA #": "",
+    "PO#": "",
+    "liv Prévue": "",
+    "Commentaire": ""
+  },
+  {
+    "DO": "DO6456",
+    "STATUT": "ATT.OFFRES",
+    "Date déf. Besoin": "",
+    "Demandeur": "A.ELHANNOUNI",
+    "Ligne": "ALL",
+    "Machine": "ALL",
+    "Déscription": "POSTE SOUDURE PORTITIFE 220V",
+    "Désignation technique": "POSTE SOUDURE PORTITIFE 220V",
+    "QTE": 1,
+    "SAP Code": "",
+   "CRITICITE": 4,
+    "DA #": "",
+    "PO#": "",
+    "liv Prévue": "",
+    "Commentaire": "En attendant la validation de Mr Hicham mail envoyé le mer. 11/12/2024 17:18"
+  },
+  {
+    "DO": "DO6457",
+    "STATUT": "CLOTUREE",
+    "Date déf. Besoin": "",
+    "Demandeur": "A.ELHANNOUNI",
+    "Ligne": "ALL",
+    "Machine": "ALL",
+    "Déscription": "Masque à souder électronique Eclipse",
+    "Désignation technique": "Masque à souder électronique Eclipse",
+    "QTE": 1,
+    "SAP Code": "",
+    "CRITICITE":"",
+    "DA":"",
+    "PO": "",
+    "liv Prévue": "",
+    "Commentaire": "En attendant la validation de Mr Hicham mail envoyé le mer. 11/12/2024 17:18"
+  },
+  
+  ];
+
+
+    function afficherDonnees() {
+      const table = document.getElementById("excelTable");
+      const thead = table.querySelector("thead");
+      const tbody = table.querySelector("tbody");
+      thead.innerHTML = "";
+      tbody.innerHTML = "";
+
+      const headers = Object.keys(data[0]);
+      const headRow = document.createElement("tr");
+      headers.forEach(header => {
+        const th = document.createElement("th");
+        th.textContent = header;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+
+      data.forEach(row => {
+        const tr = document.createElement("tr");
+        headers.forEach(header => {
+          const td = document.createElement("td");
+          td.textContent = row[header];
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function envoyerEmailDA() {
+      const destinataire = "Azeddine.Elhandaz@agc.com";
+      const sujet = encodeURIComponent("Validation de la DA demandée");
+      const corps = encodeURIComponent(
+        "Bonjour,\n\nJe vous contacte pour demander une validation de la Demande d'Achat (DA) N° .........\n\nMerci de bien vouloir vérifier les informations.\n\nCordialement,\nSAMYA AMEZIANE"
+      );
+      window.location.href = `mailto:${destinataire}?subject=${sujet}&body=${corps}`;
+    }
+
+    function exporterExcel() {
+      if (data.length === 0) {
+        alert("Aucune donnée à exporter.");
+        return;
+      }
+
+      const headers = Object.keys(data[0]);
+      let csvContent = "data:text/csv;charset=utf-8," + headers.join(";") + "\n";
+
+      data.forEach(d => {
+        const row = headers.map(h => `"${d[h] ?? ''}"`);
+        csvContent += row.join(";") + "\n";
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "suivi_demandes.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    document.getElementById("btnAcces").addEventListener("click", function () {
+      window.open("https://outlook.office.com", "_blank");
+    });
+
+    window.onload = afficherDonnees;
+  </script>
+
+
+    <title>Afficher Excel</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <h2>Visualiser le fichier Excel</h2>
+    <input type="file" id="fileInput" accept=".xlsx, .xls" />
+    <table id="excelTable" border="1"></table>
+
+    <script>
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                const data = new Uint8Array(evt.target.result);
+                const workbook = XLSX.read(data, {type: 'array'});
+                const sheetName = workbook.SheetNames[0];
+                const sheet = workbook.Sheets[sheetName];
+                const json = XLSX.utils.sheet_to_json(sheet, {header:1});
+
+                let html = "<tr>" + json[2].map(cell => `<th>${cell}</th>`).join('') + "</tr>";
+                for (let i = 3; i < json.length; i++) {
+                    html += "<tr>" + json[i].map(cell => `<td>${cell || ''}</td>`).join('') + "</tr>";
+                }
+                document.getElementById('excelTable').innerHTML = html;
+            };
+            reader.readAsArrayBuffer(file);
+        });
+    </script>
+
+
+
+
+
+
+</body>
+</html>
+
+
